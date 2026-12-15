@@ -658,6 +658,10 @@ Demo accounts and password are in [section 2](#2-demo-accounts) and do not chang
 production unless you reseed. The Render service auto-deploys on `main`; the JSON store is
 ephemeral, so a redeploy reseeds the demo data and clears any generated plan.
 
+**After any API redeploy**, sign in as `admin@orkestr.dz` and press **Create a plan** on the
+dashboard (period 15–17 Dec in the seeded data). Live operations stays empty until a plan
+exists, because positions are simulated from the plan, not from a stored GPS feed.
+
 ### 13.5 Caveats to state before demoing
 
 - **Cold starts.** Free Render/Railway instances sleep. The first request after idling can
