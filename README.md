@@ -575,8 +575,13 @@ They run in well under a second.
 
 ## 13. Deployment (public demo)
 
+Repository: **https://github.com/zehraoui-a-malek/orkestr**
+
 The app is two deployables: an **Express API** and a **static Vite SPA**. The JSON store
 means no database to provision, but it also means the API instance must own the file.
+
+Deploy in this order: **API → frontend → close the CORS loop**. The frontend needs the API
+URL at build time, and the API needs the frontend origin before it accepts browser calls.
 
 ### 13.1 Environment variables
 
@@ -601,8 +606,13 @@ set them in the dashboard (Render → Environment, Vercel → Settings → Envir
 
 ### 13.2 Backend on Render (or Railway)
 
+Fastest path: open **https://render.com/deploy?repo=https://github.com/zehraoui-a-malek/orkestr**
+and approve the blueprint in `render.yaml`. It creates the web service with the build and
+start commands already set.
+
+Manual path:
+
 1. Create a **Web Service** from the repository, root directory = repository root.
-   (Or use the included `render.yaml` blueprint: New → Blueprint → select the repo.)
 2. Build command: `npm install`
 3. Start command: `npm start -w backend`
 4. Health check path: `/api/health`
@@ -610,7 +620,16 @@ set them in the dashboard (Render → Environment, Vercel → Settings → Envir
 6. Optional: attach a disk at `/var/data` and set `DATA_DIR=/var/data` so the fleet
    survives redeploys. Without a disk, the JSON store resets on every deploy/restart.
 
+After the first deploy, confirm `https://<your-api-host>/api/health` returns
+`{"ok":true,...}` before building the frontend.
+
 ### 13.3 Frontend on Vercel (or Netlify)
+
+Fastest path: open
+**https://vercel.com/new/clone?repository-url=https://github.com/zehraoui-a-malek/orkestr&root-directory=frontend**
+and set `VITE_API_URL` when prompted.
+
+Manual path:
 
 1. Import the repository, **root directory = `frontend`**.
 2. Framework preset: Vite. Build: `npm run build`. Output: `dist`.
@@ -623,13 +642,17 @@ That is already configured: `frontend/vercel.json` rewrites every path on Vercel
 
 ### 13.4 Public URLs
 
-Replace these placeholders with the real hosts once deployed:
+Fill these in after the two deploys, then replace the placeholders in this table:
 
-| Service | Placeholder |
+| Service | URL |
 |---|---|
-| Frontend | `https://orkestr.vercel.app` |
-| API | `https://orkestr-api.onrender.com/api` |
-| Health | `https://orkestr-api.onrender.com/api/health` |
+| Repository | `https://github.com/zehraoui-a-malek/orkestr` |
+| Frontend | `https://<project>.vercel.app` |
+| API | `https://<service>.onrender.com/api` |
+| Health | `https://<service>.onrender.com/api/health` |
+
+Demo accounts and password are in [section 2](#2-demo-accounts) and do not change in
+production unless you reseed.
 
 ### 13.5 Caveats to state before demoing
 
