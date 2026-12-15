@@ -1,0 +1,21 @@
+# Render blueprint for the Orkestr API (JSON-file store, single instance).
+#
+# The store lives on the instance filesystem. On the free plan that filesystem
+# is ephemeral, so a redeploy/restart reseeds the curated demo dataset. Attach a
+# paid persistent disk and set DATA_DIR if that matters for the demo.
+services:
+  - type: web
+    name: orkestr-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start -w backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      # Set this to the deployed front-end origin, e.g. https://orkestr.vercel.app
+      - key: CORS_ORIGIN
+        sync: false

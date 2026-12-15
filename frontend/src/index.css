@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface-light text-slate-900 dark:bg-surface-dark dark:text-slate-100;
+  }
+
+  /* Consistent focus ring across the app. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-surface-light dark:ring-offset-surface-dark;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300 dark:bg-slate-700;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-edge-light bg-white shadow-soft dark:border-edge-dark dark:bg-surface-dark-raised;
+  }
+
+  .label {
+    @apply mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-400;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900
+           placeholder:text-slate-400 transition
+           focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20
+           dark:border-slate-700 dark:bg-surface-dark dark:text-slate-100 dark:placeholder:text-slate-500;
+  }
+
+  .table-head {
+    @apply bg-slate-50 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500
+           dark:bg-slate-900/60 dark:text-slate-400;
+  }
+
+  .row-hover {
+    @apply transition hover:bg-slate-50 dark:hover:bg-slate-800/50;
+  }
+}
+
+/* ------------------------------------------------------------------ Leaflet */
+
+/* The map is a canvas of tiles; make it follow the app's rounded surfaces. */
+.orkestr-map {
+  height: 100%;
+  width: 100%;
+  background: #e7e5df;
+  z-index: 0;
+}
+.dark .orkestr-map {
+  background: #0f1013;
+}
+
+.orkestr-map .leaflet-tile-pane {
+  filter: saturate(0.85);
+}
+.dark .orkestr-map .leaflet-tile-pane {
+  filter: brightness(0.72) saturate(0.7) hue-rotate(155deg) invert(0.02);
+}
+
+/* Driver markers are divIcons, so all of their styling lives here. */
+@keyframes orkestr-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214, 69, 69, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(214, 69, 69, 0); }
+}
+
+/* Status-coloured ring that expands away from the marker. Each status sets
+ * --ring-rgb so the same keyframe paints red, teal or amber. */
+@keyframes orkestr-ring {
+  0%, 100% {
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.35),
+      0 0 0 0 rgba(var(--ring-rgb, 15, 110, 94), 0.5);
+  }
+  50% {
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.35),
+      0 0 0 11px rgba(var(--ring-rgb, 15, 110, 94), 0);
+  }
+}
+
+.driver-marker {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 140ms ease;
+}
+.driver-marker:hover {
+  transform: scale(1.12);
+}
+.driver-marker.is-selected {
+  outline: 3px solid rgba(232, 163, 61, 0.9);
+  outline-offset: 2px;
+}
+.driver-marker.status-driving {
+  background: #0F6E5E;
+  --ring-rgb: 15, 110, 94;
+  animation: orkestr-ring 2.4s ease-out infinite;
+}
+.driver-marker.status-resting {
+  background: #E8A33D;
+  color: #3a2603;
+  --ring-rgb: 232, 163, 61;
+  animation: orkestr-ring 3s ease-out infinite;
+}
+.driver-marker.status-stopped {
+  background: #64748b;
+}
+.driver-marker.status-idle {
+  background: #94a3b8;
+}
+.driver-marker.status-alert {
+  background: #D64545;
+  --ring-rgb: 214, 69, 69;
+  animation: orkestr-ring 1.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .driver-marker {
+    animation: none !important;
+  }
+}
+
+/* Numbered stop pins along the route. */
+.stop-pin {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #fff;
+  color: #0F6E5E;
+  border: 2px solid #0F6E5E;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Route draw-in: Leaflet owns the <path>, so the animation is CSS.
+ * LiveMap sets stroke-dasharray/offset from the path's real length, then
+ * clears the offset on the next frame so the route draws itself. */
+.route-line {
+  transition: stroke-dashoffset 1.4s ease-out;
+}
+.route-line.route-straight {
+  stroke-dasharray: 6 6 !important;
+  stroke-dashoffset: 0 !important;
+  transition: none;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: #64748b;
+}

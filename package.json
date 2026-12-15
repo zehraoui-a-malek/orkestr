@@ -1,0 +1,19 @@
+{
+  "name": "orkestr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Orkestr — delivery planning and prioritization for private fleets",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "seed": "npm run seed -w backend",
+    "test": "npm test -w backend",
+    "build": "npm run build -w frontend"
+  },
+  "devDependencies": {
+    "concurrently": "9.0.1"
+  }
+}
