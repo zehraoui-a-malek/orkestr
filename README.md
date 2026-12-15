@@ -2,6 +2,9 @@
 
 **Delivery planning and prioritization for companies that operate their own fleet.**
 
+**Live demo:** <https://orkestr-beta.vercel.app> · **API health:** <https://orkestr-api.onrender.com/api/health>
+Demo accounts are in [section 2](#2-demo-accounts) (password `orkestr123`).
+
 Orkestr turns a pile of delivery commands into a 1–7 day plan that respects each order's
 deadline and priority, each driver's vehicle capacity, legal daily driving hours and
 day-by-day availability — and then shows *why* every order landed where it did, next to
@@ -642,17 +645,18 @@ That is already configured: `frontend/vercel.json` rewrites every path on Vercel
 
 ### 13.4 Public URLs
 
-Fill these in after the two deploys, then replace the placeholders in this table:
+Live hosts for this deployment:
 
 | Service | URL |
 |---|---|
-| Repository | `https://github.com/zehraoui-a-malek/orkestr` |
-| Frontend | `https://<project>.vercel.app` |
-| API | `https://<service>.onrender.com/api` |
-| Health | `https://<service>.onrender.com/api/health` |
+| Repository | <https://github.com/zehraoui-a-malek/orkestr> |
+| Frontend | <https://orkestr-beta.vercel.app> |
+| API | <https://orkestr-api.onrender.com/api> |
+| Health | <https://orkestr-api.onrender.com/api/health> |
 
 Demo accounts and password are in [section 2](#2-demo-accounts) and do not change in
-production unless you reseed.
+production unless you reseed. The Render service auto-deploys on `main`; the JSON store is
+ephemeral, so a redeploy reseeds the demo data and clears any generated plan.
 
 ### 13.5 Caveats to state before demoing
 
